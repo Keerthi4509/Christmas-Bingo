@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTK | Bursar's Office Christmas Party Bingo</title>
+<style>
+:root{--ut-orange:#ff8200;--green:#087443;--red:#b51f32;--gold:#f6c85f;--cream:#fffaf0;--ink:#252525}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 25%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#073f2b,#0b6846 48%,#8d1728);background-size:90px 90px,120px 120px,auto;min-height:100vh;padding:20px}
+.wrap{max-width:1100px;margin:auto}.masthead{text-align:center;color:white;padding:20px 12px 18px;border:3px solid var(--gold);border-radius:22px;background:linear-gradient(120deg,rgba(255,130,0,.96),rgba(191,75,0,.94));box-shadow:0 10px 28px #001b1290;position:relative;overflow:hidden}.masthead:before,.masthead:after{content:'❄';position:absolute;font-size:60px;color:#fff8;top:8px}.masthead:before{left:18px}.masthead:after{right:18px}h1{font-size:clamp(2.7rem,8vw,5.5rem);letter-spacing:.08em;margin:0;font-weight:900;text-shadow:3px 4px 0 #9d3d00}.subtitle{font-size:clamp(1rem,3vw,1.55rem);font-weight:800;margin:4px 0 0}.tagline{margin:10px 0 0;font-weight:700}
+.panel{background:var(--cream);border:3px solid var(--gold);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px #001b1266}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}.controls button,.controls select,.controls label{font-size:1rem;font-weight:700;border-radius:10px;padding:11px 14px;border:2px solid #ddd}.controls button{cursor:pointer;border:0;color:white;background:var(--green)}button.orange{background:var(--ut-orange)}button.red{background:var(--red)}button.dark{background:#333}button:disabled{opacity:.45;cursor:not-allowed}.controls label{background:white}.controls select{background:white;padding:4px}.controls input{accent-color:var(--green)}.status{text-align:center;font-weight:800;color:var(--green);margin:12px 0 0}.current{text-align:center;padding:12px}.current .small{font-weight:800;color:#555;letter-spacing:.12em}.called{font-size:clamp(4rem,13vw,7rem);font-weight:900;line-height:1;color:var(--ut-orange);text-shadow:2px 3px 0 #f6c85f}.called span{color:var(--green)}
+.columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;margin-top:18px}.columns .panel{margin-top:0}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}.head{background:var(--ut-orange);color:white;font-weight:900;font-size:1.4rem;padding:8px;border-radius:8px;text-align:center}.cell{min-height:34px;background:white;border:2px solid #e5d6bb;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}.cell.callednum{background:#d8f0df;border-color:var(--green);color:#075d36}.cell.latest{background:var(--green);border-color:var(--green);color:white}h2{margin:0 0 8px;color:var(--green)}.history{display:flex;flex-wrap:wrap;gap:7px;max-height:210px;overflow:auto}.pill{padding:7px 9px;border-radius:8px;background:#e8f2eb;font-weight:800;border:1px solid #c5ddcc}.patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pattern-button{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:2px solid #ddd;border-radius:10px;padding:9px;cursor:pointer;font-weight:800}.pattern-button.active{border-color:var(--ut-orange);background:#fff0d9}.mini{display:grid;grid-template-columns:repeat(5,7px);gap:2px}.mini i{width:7px;height:7px;background:#e8e8e8;border-radius:1px}.mini i.on{background:var(--green)}.preview{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:210px;margin:10px auto}.preview-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid #e5d6bb;border-radius:6px;background:white;font-size:.65rem;font-weight:800}.preview-cell.on{background:#ffe7ad;border-color:var(--ut-orange)}.preview-title{text-align:center;font-weight:800;margin:14px 0 0}.note{font-size:.9rem;color:#555;line-height:1.4}.footer{text-align:center;color:white;font-weight:700;padding:18px 8px}@media(max-width:760px){body{padding:12px}.columns{grid-template-columns:1fr}.masthead:before,.masthead:after{font-size:34px}.panel{padding:13px}}
+/* Compact desktop layout keeps the game on one screen. Patterns expand on demand. */
+.pattern-details{margin-top:12px;border-top:1px solid #ddd;padding-top:10px}.pattern-details summary{cursor:pointer;color:var(--green);font-size:1.3rem;font-weight:800}.pattern-details[open] .patterns{margin-top:10px}
+@media(min-width:761px){body{padding:8px}.wrap{max-width:1200px}.masthead{padding:5px 12px}.masthead h1{font-size:2.3rem}.subtitle{font-size:1rem}.tagline{margin:3px 0;font-size:.85rem}.panel{padding:8px 12px;margin-top:8px}.controls{gap:6px}.controls button,.controls label{font-size:.85rem;padding:7px 9px}.status{margin:5px 0 0;font-size:.85rem}.current{padding:3px}.called{font-size:3rem}.columns{margin-top:8px;gap:8px}.board{gap:2px;margin-top:4px}.head{font-size:1rem;padding:3px}.cell{min-height:0;height:clamp(18px,2.45vh,25px);font-size:.8rem}.history{max-height:100px}.footer{padding:5px;font-size:.8rem}.note{margin:5px 0;font-size:.75rem}.preview{max-width:155px;margin:5px auto}.preview-title{margin:6px 0 0}.pattern-button{padding:5px}.pattern-details summary{font-size:1rem}}
+/* Self-contained festive illustrations; no internet connection is needed. */
+.masthead{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,32px)}
+.masthead:before,.masthead:after{display:none}
+.masthead-text{min-width:0}.holiday-picture{width:clamp(60px,10vw,100px);height:auto;flex:none;filter:drop-shadow(0 3px 3px #78300066)}
+@media(min-width:761px){.holiday-picture{width:clamp(58px,9vh,78px)}.columns>section:last-child{max-height:calc(15 * clamp(18px,2.45vh,25px) + 110px);overflow-y:auto}}
+@media(max-width:480px){.masthead{gap:4px;padding:10px 4px}.holiday-picture{width:50px}.masthead h1{font-size:clamp(1.6rem,7vw,2.2rem)}.subtitle{font-size:.9rem}.tagline{font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+ <svg class="holiday-picture santa" viewBox="0 0 120 120" role="img" aria-label="Santa Claus illustration" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#fff6df"/><path d="M23 113c3-24 16-34 37-34s34 10 37 34" fill="#c32232"/><path d="M27 57c0-25 13-41 33-41 21 0 34 16 34 41l-8 24-26 19-26-19z" fill="#fff"/><ellipse cx="60" cy="55" rx="25" ry="28" fill="#f4bb94"/><path d="M35 62c4 1 8 4 12 6 6-7 20-7 26 0 4-2 8-5 12-6-1 23-10 33-25 33S36 85 35 62z" fill="#fff"/><path d="M39 63c6-6 15-4 21 1 6-5 15-7 21-1-4 8-13 9-21 4-8 5-17 4-21-4z" fill="#fff"/><circle cx="51" cy="52" r="2.6" fill="#352822"/><circle cx="69" cy="52" r="2.6" fill="#352822"/><circle cx="60" cy="61" r="5" fill="#e78d76"/><path d="M31 39c2-16 12-27 29-27 18 0 29 12 31 27z" fill="#c32232"/><path d="M58 14C72 0 94 8 99 24 88 19 77 21 70 30z" fill="#c32232"/><circle cx="100" cy="25" r="8" fill="#fff"/><rect x="29" y="35" width="63" height="13" rx="6" fill="#fff"/>
+ </svg>
+ <div class="masthead-text"><h1>UTK BINGO</h1><div class="subtitle">Bursar's Office Christmas Party</div><div class="tagline">Celebrating Christmas together • Go Vols! 🧡</div></div>
+ <svg class="holiday-picture tree" viewBox="0 0 120 120" role="img" aria-label="Decorated Christmas tree illustration" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#fff6df"/><path d="M53 94h14v17H53z" fill="#8b4a27"/><path d="M60 15 39 42h10L29 67h13L20 94h80L78 67h13L71 42h10z" fill="#087443"/><path d="m60 5 3 7 8 .6-6 5 2 7-7-4-7 4 2-7-6-5 8-.6z" fill="#f6c85f"/><path d="M42 49q18 10 36 0M34 71q26 13 52 0" fill="none" stroke="#f6c85f" stroke-width="3"/><circle cx="60" cy="36" r="4" fill="#c32232"/><circle cx="47" cy="61" r="4" fill="#ff8200"/><circle cx="72" cy="61" r="4" fill="#c32232"/><circle cx="43" cy="84" r="4" fill="#c32232"/><circle cx="62" cy="78" r="4" fill="#ff8200"/><circle cx="79" cy="85" r="4" fill="#c32232"/>
+ </svg>
+</header>
+<section class="panel">
+ <div class="controls">
+  <label for="interval">Auto-call interval <select id="interval"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select></label>
+  <label><input type="checkbox" id="voice" checked> Speak numbers</label>
+  <button type="button" id="start">▶ Start automatic calling</button>
+  <button type="button" id="pause" class="orange" disabled>Ⅱ Pause</button>
+  <button type="button" id="next" class="dark">Call next number</button>
+  <button type="button" id="reset" class="red">↻ Reset</button>
+  <button type="button" id="full" class="dark">⛶ Fullscreen</button>
+ </div>
+ <div class="status" id="status" role="status">Ready! Press Start automatic calling or Call next number.</div>
+ <div class="current"><div class="small">NOW CALLING</div><div class="called" id="current">—</div><div id="count">0 of 75 numbers called</div></div>
+</section>
+<div class="columns">
+ <section class="panel"><h2>🎅 75-Ball Number Board</h2><div class="board" id="board" aria-label="Called number board"></div><p class="note">B = 1–15, I = 16–30, N = 31–45, G = 46–60, O = 61–75. Called numbers turn green; the latest call is dark green.</p></section>
+ <section class="panel"><h2>❄️ Called Number History</h2><div class="history" id="history"></div><details class="pattern-details"><summary>🎄 Winning Patterns</summary><div class="patterns" id="patterns"></div><div class="preview-title" id="preview-title"></div><div class="preview" id="preview" aria-label="Selected winning pattern"></div><p class="note">Choose a pattern to show its shape on a sample 5-by-5 bingo card. The center is the free space. The number board shows calls, not an individual player's card.</p></details></section>
+</div>
+<div class="footer">❄ ✨ 🎄 Go Vols! Merry Christmas! 🎄 ✨ ❄</div>
+</div>
+<script>
+'use strict';
+const letters=['B','I','N','G','O'];
+const coords=rows=>rows.flatMap((row,y)=>[...row].flatMap((v,x)=>v==='1'?[y*5+x]:[]));
+const patterns={
+ 'Christmas Tree':coords(['00100','01110','11111','00100','00100']),
+ 'Santa':coords(['01110','11111','10101','11111','01010']),
+ 'Snowflake':coords(['00100','10101','01110','11111','01110']),
+ 'T':coords(['11111','00100','00100','00100','00100']),
+ 'Diamond':coords(['00100','01110','11111','01110','00100']),
+ 'Cross':coords(['10001','01010','00100','01010','10001']),
+ 'Full Board':coords(['11111','11111','11111','11111','11111'])
+};
+const $=id=>document.getElementById(id);
+let deck=[],called=[],timer=null,paused=false,selected='Christmas Tree';
+const letterFor=n=>letters[Math.floor((n-1)/15)];
+function makeDeck(){
+ const numbers=Array.from({length:75},(_,i)=>i+1);
+ for(let i=numbers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[numbers[i],numbers[j]]=[numbers[j],numbers[i]]}
+ return numbers;
+}
+function renderBoard(){
+ const board=$('board');board.replaceChildren();
+ for(const letter of letters){const h=document.createElement('div');h.className='head';h.textContent=letter;board.appendChild(h)}
+ const calledSet=new Set(called),latest=called[called.length-1];
+ for(let row=0;row<15;row++)for(let col=0;col<5;col++){
+  const n=col*15+row+1,cell=document.createElement('div');
+  cell.className='cell'+(calledSet.has(n)?' callednum':'')+(n===latest?' latest':'');
+  cell.textContent=n;cell.setAttribute('aria-label',`${letterFor(n)} ${n}${calledSet.has(n)?', called':''}`);board.appendChild(cell);
+ }
+}
+function renderHistory(){
+ const history=$('history');history.replaceChildren();
+ if(!called.length){const message=document.createElement('span');message.className='note';message.textContent='Numbers will appear here as they are called.';history.appendChild(message);return}
+ for(const n of [...called].reverse()){const pill=document.createElement('span');pill.className='pill';pill.textContent=`${letterFor(n)}-${n}`;history.appendChild(pill)}
+}
+function renderPatterns(){
+ const box=$('patterns');box.replaceChildren();
+ for(const [name,cells] of Object.entries(patterns)){
+  const button=document.createElement('button');button.type='button';button.className='pattern-button'+(name===selected?' active':'');button.setAttribute('aria-pressed',String(name===selected));
+  const mini=document.createElement('span');mini.className='mini';mini.setAttribute('aria-hidden','true');
+  for(let i=0;i<25;i++){const square=document.createElement('i');if(cells.includes(i))square.className='on';mini.appendChild(square)}
+  const label=document.createElement('span');label.textContent=name;button.append(mini,label);button.addEventListener('click',()=>{selected=name;renderPatterns()});box.appendChild(button);
+ }
+ $('preview-title').textContent=selected+' pattern';const preview=$('preview');preview.replaceChildren();
+ for(let i=0;i<25;i++){const cell=document.createElement('div');cell.className='preview-cell'+(patterns[selected].includes(i)?' on':'');if(i===12)cell.textContent='FREE';preview.appendChild(cell)}
+}
+function update(){
+ $('count').textContent=`${called.length} of 75 numbers called`;
+ $('start').disabled=!!timer||deck.length===0;
+ $('pause').disabled=(!timer&&!paused)||deck.length===0;
+ $('pause').textContent=paused?'▶ Resume':'Ⅱ Pause';
+ $('next').disabled=deck.length===0;
+ renderBoard();renderHistory();
+}
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function speak(n){
+ if($('voice').checked&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){try{window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${letterFor(n)}, ${n}`))}catch(error){}}
+}
+function callNext(){
+ if(!deck.length)return;
+ const n=deck.pop();called.push(n);$('current').replaceChildren();
+ const letter=document.createElement('span');letter.textContent=letterFor(n);$('current').append(letter,`-${n}`);
+ $('status').textContent=`🎄 ${letterFor(n)}-${n} called!`;speak(n);
+ if(!deck.length){stopTimer();paused=false;$('status').textContent='🎉 All 75 numbers have been called!'}
+ update();
+}
+function schedule(){stopTimer();timer=setInterval(callNext,Number($('interval').value)*1000)}
+$('start').addEventListener('click',()=>{if(!deck.length||timer)return;paused=false;callNext();if(deck.length)schedule();update()});
+$('pause').addEventListener('click',()=>{
+ if(timer){stopTimer();paused=true;$('status').textContent='Paused. Press Resume to continue.'}
+ else if(paused&&deck.length){paused=false;schedule();$('status').textContent='Automatic calling resumed 🎄'}
+ update();
+});
+$('next').addEventListener('click',()=>{const running=timer!==null;callNext();if(running&&deck.length)schedule();update()});
+$('reset').addEventListener('click',()=>{
+ stopTimer();paused=false;deck=makeDeck();called=[];$('current').textContent='—';$('status').textContent='Game reset. Press Start automatic calling or Call next number.';update();
+ if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(error){}}
+});
+$('interval').addEventListener('change',()=>{if(timer)schedule()});
+$('voice').addEventListener('change',()=>{if(!$('voice').checked&&'speechSynthesis' in window)window.speechSynthesis.cancel()});
+$('full').addEventListener('click',async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else $('status').textContent='Fullscreen is not available in this browser.'}
+ catch(error){$('status').textContent='Fullscreen is not available in this browser.'}
+});
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'⛶ Exit fullscreen':'⛶ Fullscreen'});
+deck=makeDeck();renderPatterns();update();
+</script>
+</body>
+</html>
